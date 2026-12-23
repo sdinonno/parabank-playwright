@@ -1,27 +1,10 @@
-import { expect, test } from '@playwright/test';
-import { HomePage } from '../pages/home-page';
-import { RegistrationPage } from '../pages/registration-page';
-import { buildCustomer } from './support/customer';
+import { expect, test } from './fixtures';
 
 test.describe('Login', () => {
-  let homePage: HomePage;
-
-  test.beforeEach(async ({ page }) => {
-    homePage = new HomePage(page);
-    await homePage.goto();
-  });
-
-  test('logs in with valid credentials', async ({ page }) => {
-    const customer = buildCustomer();
-
-    await test.step('Given a registered customer who has logged out', async () => {
-      await homePage.registerLink.click();
-      await new RegistrationPage(page).register(customer);
-      await homePage.logout();
-    });
-
+  test('logs in with valid credentials', async ({ page, homePage, registeredCustomer }) => {
     await test.step('When I log in with the right credentials', async () => {
-      await homePage.login(customer.username, customer.password);
+      await homePage.goto();
+      await homePage.login(registeredCustomer.username, registeredCustomer.password);
     });
 
     await test.step('Then I see my accounts overview', async () => {
@@ -36,7 +19,7 @@ test.describe('Login', () => {
   ];
 
   for (const { name, username, password } of invalidLogins) {
-    test(`rejects login with ${name}`, async ({ page }) => {
+    test(`rejects login with ${name}`, async ({ page, homePage }) => {
       await homePage.login(username, password);
 
       await expect(homePage.errorMessage).toBeVisible();

@@ -1,18 +1,7 @@
-import { expect, test } from '@playwright/test';
-import { RegistrationPage } from '../pages/registration-page';
-import { buildCustomer } from './support/customer';
+import { expect, test } from './fixtures';
 
 test.describe('Registration', () => {
-  let registrationPage: RegistrationPage;
-
-  test.beforeEach(async ({ page }) => {
-    registrationPage = new RegistrationPage(page);
-    await registrationPage.goto();
-  });
-
-  test('registers a new customer and logs in', async ({ page }) => {
-    const customer = buildCustomer();
-
+  test('registers a new customer and logs in', async ({ page, registrationPage, customer }) => {
     await test.step('When I submit the form with valid data', async () => {
       await registrationPage.register(customer);
     });
@@ -24,7 +13,7 @@ test.describe('Registration', () => {
     });
   });
 
-  test('shows a required message for every mandatory field', async ({ page }) => {
+  test('shows a required message for every mandatory field', async ({ page, registrationPage }) => {
     await registrationPage.registerButton.click();
 
     for (const message of [
@@ -43,8 +32,8 @@ test.describe('Registration', () => {
     }
   });
 
-  test('rejects a password confirmation that does not match', async ({ page }) => {
-    await registrationPage.register(buildCustomer(), 'Different1!');
+  test('rejects a password confirmation that does not match', async ({ page, registrationPage, customer }) => {
+    await registrationPage.register(customer, 'Different1!');
 
     await expect(page.getByText('Passwords did not match.')).toBeVisible();
     await expect(page).toHaveURL(/register\.htm/);

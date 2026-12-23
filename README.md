@@ -19,6 +19,7 @@ Tests run on Chromium, Firefox and WebKit locally; CI runs Chromium only, becaus
 ```
 pages/            Page Object Model
 tests/*.spec.ts   Test cases written as steps
+tests/fixtures.ts  Playwright fixtures (page objects and test customers)
 tests/support/    Test data builders
 ```
 
