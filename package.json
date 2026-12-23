@@ -1,20 +1,23 @@
 {
   "name": "parabank-playwright",
   "version": "1.0.0",
-  "description": "In this repository I automate some flows for the site https://parabank.parasoft.com/ in order to practice with Playwright framework.",
-  "main": "index.js",
+  "description": "Playwright + TypeScript UI tests for ParaBank (parabank.parasoft.com)",
   "scripts": {
-    "test:e2e": "npx playwright test tests/",
-    "test:e2e:all": "npx playwright test tests --project=all-browsers-and-tests",
-    "test:e2e:ci": "CI=1 npx playwright test --project=ci --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL",
-    "test:e2e:dev": "npx playwright test tests-examples/ --project=chromium --headed --retries=0 --reporter=line",
-    "test:e2e:smoke": "npx playwright test tests-examples/ --grep @smoke --project=chromium",
-    "test:e2e:non-smoke": "npx playwright test tests-examples/ --grep-invert @smoke --project=firefox"
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --project=chromium --headed",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.36.2"
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
