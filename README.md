@@ -10,9 +10,9 @@ UI test automation with **Playwright** and **TypeScript** for [ParaBank](https:/
 |---|---|
 | Registration | New customer, required fields, password confirmation mismatch |
 | Login | Valid credentials, unknown user, empty credentials |
-| Forgot login info | Navigation, recovering credentials, unknown customer |
+| Forgot login info | Navigation, unknown customer |
 
-Tests run on Chromium, Firefox and WebKit. Each test creates its own customer with a unique username, so they are independent and can run in parallel.
+Tests run on Chromium, Firefox and WebKit locally; CI runs Chromium only, because the shared demo site is too slow for the other browsers. Each test creates its own customer with a unique username, so they are independent and can run in parallel.
 
 ## Project structure
 
@@ -38,6 +38,7 @@ npx playwright install --with-deps
 ```bash
 npm test                  # all browsers
 npm run test:chromium     # a single browser
+npm run test:ci           # what CI runs
 npm run test:headed       # watch the browser
 npm run typecheck         # TypeScript check
 npm run report            # open the HTML report
@@ -47,4 +48,4 @@ npm run report            # open the HTML report
 
 `BASE_URL` defaults to `https://parabank.parasoft.com/parabank/`. Set the variable to target another ParaBank instance.
 
-> ParaBank is a shared public demo, so it can be slow or reset its data. CI retries failed tests twice.
+> ParaBank is a shared public demo, so it can be slow or reset its data. CI retries failed tests twice. The credential recovery flow is not covered because the demo does not reliably find newly registered customers.

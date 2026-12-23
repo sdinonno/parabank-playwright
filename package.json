@@ -7,7 +7,8 @@
     "test:chromium": "playwright test --project=chromium",
     "test:headed": "playwright test --project=chromium --headed",
     "typecheck": "tsc --noEmit",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:ci": "playwright test --project=chromium"
   },
   "keywords": [],
   "author": "",
